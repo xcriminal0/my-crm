@@ -30,6 +30,8 @@ const patchesByFile = {
     },
     // SI.uploadFile builtHandlerPath: `let r = s(P, e);` (s = path.relative, P = output dir)
     { from: "let r = s(P, e);", to: 'let r = s(P, e).replace(/\\\\/g, "/");' },
+    // Logic function source/builtHandlerPath: `sourceHandlerPath: u, builtHandlerPath: u.replace(/\.tsx?$/, ".mjs"),`
+    { from: "sourceHandlerPath: u,\n\t\t\t\t\tbuiltHandlerPath: u.replace(/\\.tsx\\?\\$/, \".mjs\"),", to: 'sourceHandlerPath: u.replace(/\\\\/g, "/"),\n\t\t\t\t\tbuiltHandlerPath: u.replace(/\\\\/g, "/").replace(/\\.tsx\\?$/, ".mjs"),' },
   ],
   // Second bundle (0T8eWvyh.js) — single `t` is the path module, accessed as `t.default.relative` or `(0,t.relative)`.
   "login-oauth-0T8eWvyh.js": [
@@ -40,6 +42,8 @@ const patchesByFile = {
     { from: "u=t.default.relative(n,c)", to: 'u=t.default.relative(n,c).replace(/\\\\/g,"/")' },
     // SI.uploadFile builtHandlerPath: `r=(0,t.relative)(D,e)`
     { from: "r=(0,t.relative)(D,e)", to: 'r=(0,t.relative)(D,e).replace(/\\\\/g,"/")' },
+    // Logic function source/builtHandlerPath: `sourceHandlerPath:c,builtHandlerPath:c.replace(/\.tsx?$/,`  (use literal backslash in regex)
+    { from: "sourceHandlerPath:c,builtHandlerPath:c.replace(/\\.tsx?$/,`.mjs`)", to: 'sourceHandlerPath:c.replace(/\\\\/g,"/"),builtHandlerPath:c.replace(/\\\\/g,"/").replace(/\\.tsx?$/,`.mjs`)' },
   ],
 };
 
