@@ -36,7 +36,7 @@ const buttonStyle: React.CSSProperties = {
 };
 
 interface LoginScreenProps {
-  onLogin: (email: string, password: string) => Promise<void>;
+  onLogin: (email: string, password: string) => void;
   onSwitchToSignup: () => void;
 }
 
@@ -46,13 +46,13 @@ export const LoginScreen = ({ onLogin, onSwitchToSignup }: LoginScreenProps) => 
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!email || !password) return;
     setSubmitting(true);
     setError(null);
     try {
-      await onLogin(email, password);
+      onLogin(email, password);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Sign in failed');
     } finally {

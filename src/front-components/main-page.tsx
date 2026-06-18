@@ -12,70 +12,32 @@ import {
 
 type Screen = 'login' | 'signup' | 'dashboard';
 
-// The Twenty front-component sandbox exposes the current CRM user via the
-// host bridge. In this scaffold we hard-code a placeholder; replace with the
-// host's user accessor once the SDK exposes it (e.g. useCurrentUser()).
+// TODO: replace with `useUserId()` from `twenty-sdk/front-component` once
+// the SDK's front-component build supports it without a dynamic require
+// of React. For now we hard-code a single placeholder CRM user id — the
+// hook stores the session per-user, so this is fine for the single-user
+// dev workspace.
 const CURRENT_CRM_USER_ID = 'crm-user-placeholder';
 
 const MainPage = () => {
   const [screen, setScreen] = useState<Screen>('login');
-  const { session, loading, error, save, clear } =
-    usePortalSession(CURRENT_CRM_USER_ID);
+  const { session, save, clear } = usePortalSession(CURRENT_CRM_USER_ID);
 
-  // Move to dashboard whenever a non-expired session is present.
+  // Move to dashboard whenever a session is present for the current CRM user.
   useEffect(() => {
     if (session && screen !== 'dashboard') {
       setScreen('dashboard');
     }
   }, [session, screen]);
 
-  if (loading) {
-    return (
-      <div
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          height: '100%',
-          background: '#F9FAFB',
-          fontFamily:
-            'Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
-          fontSize: '14px',
-          color: '#6B7280',
-        }}
-      >
-        Loading…
-      </div>
-    );
-  }
-
-  if (error) {
-    return (
-      <div
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          height: '100%',
-          background: '#F9FAFB',
-          color: '#DC2626',
-          fontFamily:
-            'Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
-        }}
-      >
-        {error}
-      </div>
-    );
-  }
-
-  const handleLogin = async (email: string, password: string) => {
-    // TODO: replace stub with the typed RPC call to
-    // authCall({ action: 'login', payload: { email, password } })
-    // once the SDK helper is confirmed. The handler should:
-    //   1. invoke authCall
-    //   2. on success, save the returned session via the hook
-    //   3. setScreen('dashboard')
-    await save({
+  const handleLogin = (email: string, password: string) => {
+    // TODO: replace with a call to the authCall logic function
+    // (server-side, can reach the external API). Once the user provides
+    // the real endpoints, the call should look like:
+    //   const result = await invokeAuthCall({ action: 'login', payload: { email, password } });
+    //   if (!result.ok) throw new Error(result.error.message);
+    //   save({ crmUserId: CURRENT_CRM_USER_ID, ...result.session });
+    save({
       crmUserId: CURRENT_CRM_USER_ID,
       appUserId: 'pending-app-user',
       email,
@@ -85,9 +47,9 @@ const MainPage = () => {
     void password;
   };
 
-  const handleSignup = async (name: string, email: string, password: string) => {
+  const handleSignup = (name: string, email: string, password: string) => {
     // TODO: same as handleLogin, action: 'signup', payload: { name, email, password }
-    await save({
+    save({
       crmUserId: CURRENT_CRM_USER_ID,
       appUserId: 'pending-app-user',
       email,
@@ -98,9 +60,9 @@ const MainPage = () => {
     void password;
   };
 
-  const handleLogout = async () => {
+  const handleLogout = () => {
     // TODO: call authCall({ action: 'logout', payload: { token: session?.token } })
-    await clear();
+    clear();
     setScreen('login');
   };
 

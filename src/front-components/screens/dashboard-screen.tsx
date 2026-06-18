@@ -47,17 +47,12 @@ const buttonStyle: React.CSSProperties = {
 
 interface DashboardScreenProps {
   session: PortalSession;
-  onLogout: () => Promise<void>;
+  onLogout: () => void;
 }
 
 export const DashboardScreen = ({ session, onLogout }: DashboardScreenProps) => {
-  const handleLogout = async () => {
-    try {
-      await onLogout();
-    } catch {
-      // The hook already surfaces errors via its own state; swallow here so
-      // the dashboard UI does not break.
-    }
+  const handleLogout = () => {
+    onLogout();
   };
 
   return (
