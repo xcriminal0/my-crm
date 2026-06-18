@@ -15,7 +15,9 @@
     "lint:fix": "oxlint --fix -c .oxlintrc.json .",
     "test": "vitest run",
     "test:watch": "vitest",
-    "postinstall": "patch-package"
+    "postinstall": "patch-package",
+    "pretest": "node patch-sdk.cjs",
+    "pretest:watch": "node patch-sdk.cjs"
   },
   "devDependencies": {
     "@types/node": "^24.7.2",
